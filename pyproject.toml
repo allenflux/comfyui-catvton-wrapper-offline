@@ -1,0 +1,14 @@
+[project]
+name = "comfyui-catvton-wrapper-offline"
+description = "Offline-ready, memory-guarded repackaging of ComfyUI_CatVTON_Wrapper with zero startup pip/network side effects and preflight RAM/VRAM OOM guards."
+version = "1.0.1"
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/allenflux/comfyui-catvton-wrapper-offline"
+Upstream = "https://github.com/chflame163/ComfyUI_CatVTON_Wrapper"
+
+[tool.comfy]
+PublisherId = "thirdparty"
+DisplayName = "ComfyUI_CatVTON_Wrapper (Offline)"
+Icon = ""
