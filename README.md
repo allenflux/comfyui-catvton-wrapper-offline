@@ -1,40 +1,79 @@
-<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="CatVTON Wrapper · 用服装参考图为人物生成试穿效果"></h1>
+# CatVTON Wrapper
 
-<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a></p>
+简体中文 · [English](README.en.md)
 
-用人物照片、换装区域蒙版和服装参考图生成试穿效果。可调整蒙版扩张范围，让衣领、袖口等边缘包含在待重绘区域内。
+## 简介
 
-## 使用示例
+用人物照片、换装区域蒙版和服装参考图生成试穿效果。
 
-![载入人物和服装图 → 画出换装蒙版 → 扩展衣领袖口边缘 → 生成试穿效果](docs-cn/art/workflow.svg)
+**主要功能**
+
+- 独立接入人物图、服装参考图和蒙版
+- 通过 `mask_grow` 扩大换装范围
+- 支持混合精度、固定种子与自定义采样步数
+
+<details>
+<summary>常用参数的可选值</summary>
+
+- [CatVTON Wrapper](#node-1) · `mixed_precision`  
+  `fp32` · `fp16` · `bf16`
+
+</details>
+
+<a name="catalog"></a>
+
+[查看参数与接线图](#ports)
+
+## 示例
+
+<details>
+<summary>用服装参考图生成试穿效果</summary>
+
+相关节点　[CatVTON Wrapper](#node-1)
+
+![用服装参考图生成试穿效果](docs-cn/art/workflow.svg)
+
+![CatVTON Wrapper 接线图](docs-cn/art/node-001.svg)
+
+</details>
+
+<details>
+<summary>预览印花 T 恤试穿效果</summary>
+
+![预览印花 T 恤试穿效果](workflow/catvton_example.jpg)
+
+</details>
+
+## ComfyUI 工作流
+
+在画布上添加 [CatVTON Wrapper](#node-1)。
+
+选取人物照片和服装参考图，用蒙版标出需要换装的区域。生成前检查衣领、肩线和袖口，必要时向外扩展蒙版以覆盖原有衣物。
+
+[预览印花 T 恤试穿效果 · JSON](workflow/catvton_example.json)
 
 <a name="install"></a>
 
-## 安装与定位
+## 安装
 
-接口参考版本 **1.0.4**　·　**1** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
-
-配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+先安装 [ComfyUI](https://github.com/Comfy-Org/ComfyUI) 和 `comfy-cli`，将 CLI 指向提供此版本的 Registry。
 
 ```bash
 comfy node install comfyui-catvton-wrapper-offline@1.0.4 --mode local --no-deps --exit-on-fail
 ```
 
-重启 ComfyUI 后，在画布上双击并搜索 **CatVTON Wrapper**。导入 API 工作流时，用下表中的 `class_type` 核对节点标识。
+`--no-deps` 会跳过依赖安装，运行时使用镜像和包中已有的依赖。重启 ComfyUI 后，双击画布搜索 `CatVTON Wrapper`。
 
-<a name="catalog"></a>
+参考环境为 Linux x86_64、Python 3.12 和 ComfyUI 0.48.1。
 
-## 节点索引
+<a name="ports"></a>
 
-点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
-
-| 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
-|:---|:---|---:|:---|
-| [CatVTON Wrapper](#node-1) | `CatVTONWrapper` | 8 / 0 | `IMAGE` |
+## 参数与接线图
 
 <a name="node-1"></a>
 
-### CatVTON Wrapper
+<details>
+<summary>CatVTON Wrapper</summary>
 
 工作流标识 `CatVTONWrapper`　·　菜单 `😺dzNodes/CatVTON Wrapper`
 
@@ -52,13 +91,13 @@ comfy node install comfyui-catvton-wrapper-offline@1.0.4 --mode local --no-deps 
 | 必填 | `cfg` | `FLOAT` | 0.0 ～ 14.0 |
 | 输出 1 | `image` | `IMAGE` | 图像批次 |
 
-## 参考资料
+</details>
 
-[打包说明](PACKAGING.md)　 / 　[原版说明](#original)
+---
+
+[打包说明](PACKAGING.md)
 
 <a name="original"></a>
-
-## 原版说明
 
 <details>
 <summary>展开查看原有文档、来源与版本说明</summary>
